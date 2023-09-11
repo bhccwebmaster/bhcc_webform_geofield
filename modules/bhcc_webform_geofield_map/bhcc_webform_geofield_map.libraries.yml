@@ -1,0 +1,9 @@
+geofield_map_webform:
+  version: VERSION
+  js:
+    js/geofield_map.webform.js: {}
+  dependencies:
+    - geofield_map/leaflet
+    - geofield_map/geofield_map_widget
+    - core/drupal
+    - core/jquery
