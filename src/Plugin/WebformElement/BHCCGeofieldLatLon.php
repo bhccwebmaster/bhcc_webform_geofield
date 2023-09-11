@@ -22,8 +22,7 @@ class BHCCGeofieldLatLon extends WebformElementBase {
    */
   public function prepare(array &$element, WebformSubmissionInterface $webform_submission = NULL) {
     $original_element = $element;
-    $class = get_class($this);
-
+    // $class = get_class($this);
     $element = [
       '#type' => 'geofield_latlon',
     ] + $original_element;

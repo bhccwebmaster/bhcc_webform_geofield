@@ -32,8 +32,7 @@ class BHCCGeofieldMap extends WebformElementBase implements TrustedCallbackInter
    */
   public function prepare(array &$element, WebformSubmissionInterface $webform_submission = NULL) {
     $original_element = $element;
-    $class = get_class($this);
-
+    // $class = get_class($this);
     $element = [
       '#type' => 'bhcc_geofield_map',
       '#gmap_api_key' => '',

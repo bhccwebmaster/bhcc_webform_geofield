@@ -22,8 +22,7 @@ class BHCCGeofieldDMS extends WebformElementBase {
    */
   public function prepare(array &$element, WebformSubmissionInterface $webform_submission = NULL) {
     $original_element = $element;
-    $class = get_class($this);
-
+    // $class = get_class($this);
     $element = [
       '#type' => 'geofield_dms',
     ] + $original_element;
