@@ -84,6 +84,9 @@ class BHCCGeofieldMap extends WebformElementBase implements TrustedCallbackInter
       '#click_to_find_marker' => FALSE,
       '#click_to_place_marker' => FALSE,
       '#hide_coordinates' => TRUE,
+      '#hide_geocode_address' => FALSE,
+      '#click_to_remove_marker' => TRUE,
+      '#geolocation' => FALSE,
       '#geocode' => [
         '#title' => $this->t('Address look up'),
         '#description' => $this->t('Enter a postcode or street name to search'),
