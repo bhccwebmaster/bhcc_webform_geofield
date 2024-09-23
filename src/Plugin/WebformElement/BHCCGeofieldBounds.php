@@ -20,7 +20,7 @@ class BHCCGeofieldBounds extends WebformElementBase {
   /**
    * {@inheritdoc}
    */
-  public function prepare(array &$element, WebformSubmissionInterface $webform_submission = NULL) {
+  public function prepare(array &$element, ?WebformSubmissionInterface $webform_submission = NULL) {
     $original_element = $element;
     // $class = get_class($this);
     $element = [
