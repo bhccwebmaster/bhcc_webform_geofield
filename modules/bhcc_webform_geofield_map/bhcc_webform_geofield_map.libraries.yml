@@ -1,5 +1,4 @@
 geofield_map_webform:
-  version: VERSION
   js:
     js/geofield_map.webform.js: {}
   dependencies:
