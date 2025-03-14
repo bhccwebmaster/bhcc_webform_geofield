@@ -1,7 +1,7 @@
 name: 'BHCC Webform Geofield Map'
 type: module
 description: 'Geofield Map support for Webform'
-core_version_requirement: ^9 || ^10
+core_version_requirement: ^10 || ^11
 package: 'BHCC Webform'
 dependencies:
   - bhcc_webform_geofield:bhcc_webform_geofield
