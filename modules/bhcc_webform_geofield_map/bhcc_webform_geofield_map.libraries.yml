@@ -6,3 +6,13 @@ geofield_map_webform:
     - geofield_map/geofield_map_widget
     - core/drupal
     - core/jquery
+
+geofield_map_webform_gmap:
+  js:
+    js/gmap.webform.js: {}
+  dependencies:
+    - geofield_map/geofield_google_map
+    - geofield_map/geofield_map_widget
+    - core/drupal
+    - core/jquery
+    - core/once

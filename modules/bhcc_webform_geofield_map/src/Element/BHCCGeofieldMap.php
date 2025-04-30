@@ -46,9 +46,20 @@ class BHCCGeofieldMap extends GeofieldMap {
     // if so check that lat and lon have a value
     // if they are empty set validation error message and return.
     if ($element['lat']['#required'] && empty($value['lat'])) {
+
+      // Get all errors so they can be reapplied.
+      $errors = $form_state->getErrors();
+      $element_name = $element['#name'];
       $form_state->clearErrors();
+      foreach ($errors as $name => $message) {
+
+        // If it's not this elements children, reapply the error message.
+        if (strpos($name, $element_name . ']') !== 0) {
+          $form_state->setErrorByName($name, $message);
+        }
+      }
       // $form_state->setErrorByName($element_key, "Please select a location");
-      $form_state->setError($element['lat'], "Please select a location by moving the pin on the map or entering an address.");
+      $form_state->setError($element, "Please select a location by placing the pin on the map or searching for an address.");
     }
   }
 

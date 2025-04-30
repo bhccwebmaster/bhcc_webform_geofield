@@ -3,8 +3,8 @@
 namespace Drupal\bhcc_webform_geofield_map\Plugin\WebformElement;
 
 use Drupal\Core\Security\TrustedCallbackInterface;
-use Drupal\webform\Plugin\WebformElementBase;
 use Drupal\webform\WebformSubmissionInterface;
+use Drupal\webform\Plugin\WebformElement\WebformCompositeBase;
 
 /**
  * Provides a 'Geofield map' element.
@@ -14,9 +14,10 @@ use Drupal\webform\WebformSubmissionInterface;
  *   label = @Translation("BHCC Geofield Map"),
  *   description = @Translation("Geofield Map for Webform."),
  *   category = @Translation("BHCC"),
+ *   composite = TRUE,
  * )
  */
-class BHCCGeofieldMap extends WebformElementBase implements TrustedCallbackInterface {
+class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInterface {
 
   /**
    * {@inheritdoc}
@@ -30,37 +31,63 @@ class BHCCGeofieldMap extends WebformElementBase implements TrustedCallbackInter
   /**
    * {@inheritdoc}
    */
+  public function getCompositeElements() {
+
+    // Return empty array as using the geofield_map element directly.
+    // @See \Drupal\office_hours\Plugin\WebformElement\WebformOfficeHours::getCompositeElements().
+    return [];
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function initializeCompositeElements(array &$element) {
+
+    // Return empty array as using the geofield_map element directly.
+    // @See \Drupal\office_hours\Plugin\WebformElement\WebformOfficeHours::initializeCompositeElements().
+    $element['#webform_composite_elements'] = [];
+  }
+
+  /**
+   * {@inheritdoc}
+   */
   public function prepare(array &$element, ?WebformSubmissionInterface $webform_submission = NULL) {
     $original_element = $element;
+    // @codingStandardsIgnoreStart
     // $class = get_class($this);
     $element = [
       '#type' => 'bhcc_geofield_map',
-      '#gmap_api_key' => '',
-      '#gmap_places' => FALSE,
-      '#gmap_places_options' => [],
-      '#gmap_geocoder' => 1,
+      '#gmap_api_key' => \Drupal::service('geofield_map.google_maps')->getGmapApiKey(),
+      '#gmap_places' => 1,
+      '#gmap_places_options' => '{"strictBounds": true, "bounds": { "north": 50.8800, "south": 50.7900, "east": -0.1000, "west": -0.2200 }}',
+      '#gmap_geocoder' => 0,
       '#gmap_geocoder_settings' => [
         'providers' => [
-          'bhcc_central_hub_commercial',
-          'bhcc_central_hub_residential',
+          // 'bhcc_central_hub_commercial',
+          // 'bhcc_central_hub_residential',
+          // 'localgov_os_places',
         ],
         'min_terms' => 4,
         'delay' => 800,
         'title' => 'Address lookup',
-        'options' => ['address_format' => 'bhcc_central_hub_formatted_address'],
+        // 'options' => ['address_format' => 'bhcc_central_hub_formatted_address'],
+        'options' => ['address_format' => 'gmap'],
       ],
-      /*       '#default_value' => [
-        'lon' => -0.152778,
-        'lat' => 50.827778,
-      ], */
-
+      // '#default_value' => [
+      //   'lon' => -0.152778,
+      //   'lat' => 50.827778,
+      // ],
       // Set the field required setting according to the form element.
       '#required' => ($original_element)['#required'],
-
-      '#map_library' => 'leaflet',
-      '#map_type' => 'Open Street Map Mapnik',
+      '#map_library' => 'gmap',
+      '#map_type' => 'roadmap',
       '#map_type_selector' => FALSE,
-      '#map_types_google' => [],
+      '#map_types_google' => [
+        'roadmap' => 'Roadmap',
+        'satellite' => 'Satellite',
+        'hybrid' => 'Hybrid',
+        'terrain' => 'Terrain',
+      ],
       '#map_types_leaflet' => [
         'Open Street Map Mapnik' => [
           'label' => 'OpenStreetMap Mapnik',
@@ -92,9 +119,12 @@ class BHCCGeofieldMap extends WebformElementBase implements TrustedCallbackInter
         '#description' => $this->t('Enter a postcode or street name to search'),
       ],
     ] + $original_element;
+    // @codingStandardsIgnoreEnd
 
     // Attach library.
-    $element['#attached']['library'][] = 'bhcc_webform_geofield_map/geofield_map_webform';
+    // @codingStandardsIgnoreLine
+    // $element['#attached']['library'][] = 'bhcc_webform_geofield_map/geofield_map_webform';.
+    $element['#attached']['library'][] = 'bhcc_webform_geofield_map/geofield_map_webform_gmap';
 
     // Use prerender callback.
     $element['#pre_render'][] = 'Drupal\bhcc_webform_geofield_map\Plugin\WebformElement\BHCCGeofieldMap::prerender';
@@ -120,8 +150,18 @@ class BHCCGeofieldMap extends WebformElementBase implements TrustedCallbackInter
       foreach ($element['#geocode'] as $key => $value) {
         $element['map']['geocode'][$key] = $value;
       }
-      $element['lat']['#required'] = $element['#required'];
     }
+
+    // Make the lat required if the element is required.
+    $element['lat']['#required'] = $element['#required'];
+
+    // Make sure no child element sets an error, just the geofield map itself.
+    foreach ($element as $key => &$sub_element) {
+      if (strpos($key, '#') !== 0) {
+        $sub_element['#error_no_message'] = TRUE;
+      }
+    }
+    $element['map']['geocode']['#error_no_message'] = TRUE;
     return $element;
   }
 
@@ -143,6 +183,22 @@ class BHCCGeofieldMap extends WebformElementBase implements TrustedCallbackInter
       }
     }
     $webform_submission->setData($submission_data);
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function formatHtmlItemValue(array $element, WebformSubmissionInterface $webform_submission, array $options = []) {
+    return $this->formatTextItemValue($element, $webform_submission, $options);
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  protected function formatTextItemValue(array $element, WebformSubmissionInterface $webform_submission, array $options = []) {
+    $value = $this->getValue($element, $webform_submission, $options);
+    $lines = array_values($value);
+    return $lines;
   }
 
 }
