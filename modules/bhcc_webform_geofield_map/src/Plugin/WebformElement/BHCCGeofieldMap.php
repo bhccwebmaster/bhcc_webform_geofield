@@ -2,6 +2,7 @@
 
 namespace Drupal\bhcc_webform_geofield_map\Plugin\WebformElement;
 
+use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Security\TrustedCallbackInterface;
 use Drupal\webform\WebformSubmissionInterface;
 use Drupal\webform\Plugin\WebformElement\WebformCompositeBase;
@@ -55,6 +56,9 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
     $original_element = $element;
     // @codingStandardsIgnoreStart
     // $class = get_class($this);
+
+    dpm($this->getElementProperty($element, 'width'));
+    
     $element = [
       '#type' => 'bhcc_geofield_map',
       '#gmap_api_key' => \Drupal::service('geofield_map.google_maps')->getGmapApiKey(),
@@ -199,6 +203,99 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
     $value = $this->getValue($element, $webform_submission, $options);
     $lines = array_values($value);
     return $lines;
+  }
+
+
+
+
+/**
+   * {@inheritdoc}
+   */
+  protected function defineDefaultProperties() {
+    return [
+      'width' => '',
+      'height' => '',
+      // 'map_dimensions' => [
+      //   // 'width' => '50%',
+      //   // 'height' => '450px',
+      // ],
+      //'width' => '', 
+      'north' => '',
+      'south' => '',   
+      'east' => '',
+      'west' => '',        
+    ] + parent::defineDefaultProperties();
+  }
+
+  /**
+   * {@inheritdoc}
+   */
+  public function form(array $form, FormStateInterface $form_state) {
+    $form = parent::form($form, $form_state);
+
+    // Map settings.
+    $form['map_configuration'] = [
+      '#type' => 'fieldset',
+      '#title' => $this->t('Map configuration'),
+      '#weight' => -50,
+    ];
+
+    $form['map_configuration']['map_dimensions'] = [
+      '#type' => 'details',
+      '#title' => $this->t('map_dimensions'),
+      '#weight' => -40,
+      '#open' => TRUE,
+    ];
+
+    $form['map_configuration']['map_dimensions']['height']  = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Map element height'),
+      '#description' => $this->t("Map element height in pixels"),
+      '#size' => 64,
+    ];
+
+    $form['map_configuration']['map_dimensions']['width']  = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Map element width'),
+      '#description' => $this->t("Map element width"),
+      '#size' => 64,
+    ];
+
+    $form['map_configuration']['map_bounds'] = [
+      '#type' => 'details',
+      '#title' => $this->t('map_bounds'),
+      '#weight' => -30,
+      '#open' => TRUE,
+    ];
+    $form['map_configuration']['map_bounds']['north']  = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Map bounds north'),
+      '#description' => $this->t("Map bounds north"),
+      '#size' => 64,
+    ];
+
+    $form['map_configuration']['map_bounds']['south']  = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Map bounds south'),
+      '#description' => $this->t("Map bounds south"),
+      '#size' => 64,
+    ];
+
+    $form['map_configuration']['map_bounds']['east']  = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Map bounds east'),
+      '#description' => $this->t("Map bounds east"),
+      '#size' => 64,
+    ];
+
+    $form['map_configuration']['map_bounds']['west']  = [
+      '#type' => 'textfield',
+      '#title' => $this->t('Map bounds west'),
+      '#description' => $this->t("Map bounds west"),
+      '#size' => 64,
+    ];
+
+    return $form;
   }
 
 }
