@@ -57,7 +57,7 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
     // @codingStandardsIgnoreStart
     // $class = get_class($this);
 
-    dpm($this->getElementProperty($element, 'width'));
+    dpm($this->getElementProperty($element, 'dimensions_width'));
     
     $element = [
       '#type' => 'bhcc_geofield_map',
@@ -103,8 +103,11 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
         ],
       ],
       '#map_dimensions' => [
-        'width' => '100%',
-        'height' => '450px',
+        // 'width' => '100%',
+        // 'height' => '450px',
+        // @todo put in error handling if property value null or invalid
+        $this->getElementProperty($element, 'dimensions_width'),
+        $this->getElementProperty($element, 'dimensions_height')
       ],
       '#zoom' => [
         'start' => 12,
@@ -213,17 +216,17 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
    */
   protected function defineDefaultProperties() {
     return [
-      'width' => '',
-      'height' => '',
+      'dimensions_width' => '',
+      'dimensions_height' => '',
       // 'map_dimensions' => [
       //   // 'width' => '50%',
       //   // 'height' => '450px',
       // ],
       //'width' => '', 
-      'north' => '',
-      'south' => '',   
-      'east' => '',
-      'west' => '',        
+      'bounds_north' => '',
+      'bounds_south' => '',   
+      'bounds_east' => '',
+      'bounds_west' => '',        
     ] + parent::defineDefaultProperties();
   }
 
@@ -247,17 +250,17 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       '#open' => TRUE,
     ];
 
-    $form['map_configuration']['map_dimensions']['height']  = [
+    $form['map_configuration']['map_dimensions']['dimensions_height']  = [
       '#type' => 'textfield',
-      '#title' => $this->t('Map element height'),
-      '#description' => $this->t("Map element height in pixels"),
+      '#title' => $this->t('Map dimension height'),
+      '#description' => $this->t("Map dimension height in pixels"),
       '#size' => 64,
     ];
 
-    $form['map_configuration']['map_dimensions']['width']  = [
+    $form['map_configuration']['map_dimensions']['dimensions_width']  = [
       '#type' => 'textfield',
-      '#title' => $this->t('Map element width'),
-      '#description' => $this->t("Map element width"),
+      '#title' => $this->t('Map dimension width'),
+      '#description' => $this->t("Map dimension width"),
       '#size' => 64,
     ];
 
@@ -267,28 +270,28 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       '#weight' => -30,
       '#open' => TRUE,
     ];
-    $form['map_configuration']['map_bounds']['north']  = [
+    $form['map_configuration']['map_bounds']['bounds_north']  = [
       '#type' => 'textfield',
       '#title' => $this->t('Map bounds north'),
       '#description' => $this->t("Map bounds north"),
       '#size' => 64,
     ];
 
-    $form['map_configuration']['map_bounds']['south']  = [
+    $form['map_configuration']['map_bounds']['bounds_south']  = [
       '#type' => 'textfield',
       '#title' => $this->t('Map bounds south'),
       '#description' => $this->t("Map bounds south"),
       '#size' => 64,
     ];
 
-    $form['map_configuration']['map_bounds']['east']  = [
+    $form['map_configuration']['map_bounds']['bounds_east']  = [
       '#type' => 'textfield',
       '#title' => $this->t('Map bounds east'),
       '#description' => $this->t("Map bounds east"),
       '#size' => 64,
     ];
 
-    $form['map_configuration']['map_bounds']['west']  = [
+    $form['map_configuration']['map_bounds']['bounds_west']  = [
       '#type' => 'textfield',
       '#title' => $this->t('Map bounds west'),
       '#description' => $this->t("Map bounds west"),
