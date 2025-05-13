@@ -56,11 +56,6 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
     $original_element = $element;
     // @codingStandardsIgnoreStart
     // $class = get_class($this);
-
-    // $north = $this->getElementProperty($element, 'bounds_north') ?? '50.8800';
-    // $south = $this->getElementProperty($element, 'bounds_south') ?? '50.7900';
-    // $east = $this->getElementProperty($element, 'bounds_east') ?? '-0.1000';
-    // $west = $this->getElementProperty($element, 'bounds_west') ?? '-0.2200';
     
     $element = [
       '#type' => 'bhcc_geofield_map',
@@ -91,7 +86,7 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       // Set the field required setting according to the form element.
       '#required' => ($original_element)['#required'],
       '#map_library' => 'gmap',
-      '#map_type' => 'roadmap',
+      '#map_type' => $this->getElementProperty($element, 'type'),
       '#map_type_selector' => FALSE,
       '#map_types_google' => [
         'roadmap' => 'Roadmap',
@@ -232,7 +227,7 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       'zoom_focus' => 16,
       'zoom_min' => 0,
       'zoom_max' => 22,
-
+      'type' => 'Roadmap',
     ] + parent::defineDefaultProperties();
   }
 
@@ -249,11 +244,12 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       '#weight' => -50,
     ];
 
+    // map dimensions
     $form['map_configuration']['map_dimensions'] = [
       '#type' => 'details',
       '#title' => $this->t('Dimensions'),
       '#weight' => -40,
-      '#open' => TRUE,
+      '#open' => FALSE,
     ];
 
     $form['map_configuration']['map_dimensions']['dimensions_height']  = [
@@ -270,11 +266,12 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       '#size' => 64,
     ];
 
+    // map bounds
     $form['map_configuration']['map_bounds'] = [
       '#type' => 'details',
       '#title' => $this->t('Bounds'),
       '#weight' => -30,
-      '#open' => TRUE,
+      '#open' => FALSE,
     ];
     $form['map_configuration']['map_bounds']['bounds_north']  = [
       '#type' => 'textfield',
@@ -304,11 +301,12 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       '#size' => 64,
     ];
 
+    // map zoom
     $form['map_configuration']['map_zoom'] = [
       '#type' => 'details',
       '#title' => $this->t('Zoom'),
-      '#weight' => -30,
-      '#open' => TRUE,
+      '#weight' => -20,
+      '#open' => FALSE,
     ];
     $form['map_configuration']['map_zoom']['zoom_start']  = [
       '#type' => 'textfield',
@@ -334,6 +332,24 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       '#description' => $this->t("Map zoom max"),
       '#size' => 64,
     ];
+
+    // map type
+    $form['map_configuration']['map_type'] = [
+      '#type' => 'details',
+      '#title' => $this->t('Type'),
+      '#weight' => -10,
+      '#open' => FALSE,
+    ];
+    $form['map_configuration']['map_type']['type'] = [
+      '#type' => 'select',
+      '#title' => t('Type'),
+      '#options' => [
+        'roadmap' => 'Roadmap',
+        'satellite' => 'Satellite',
+        'hybrid' => 'Hybrid',
+        'terrain' => 'Terrain',
+      ],
+    ];    
     return $form;
   }
 
