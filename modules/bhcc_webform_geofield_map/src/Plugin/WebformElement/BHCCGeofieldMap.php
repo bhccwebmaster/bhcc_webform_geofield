@@ -61,7 +61,7 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       '#type' => 'bhcc_geofield_map',
       '#gmap_api_key' => \Drupal::service('geofield_map.google_maps')->getGmapApiKey(),
       '#gmap_places' => 1,
-      // '#gmap_places_options' => '{"strictBounds": true, "bounds": { "north": ' . $north . ', "south": ' . $south . ', "east": ' . $east . ', "west": ' . $east .' }}',
+      // '#gmap_places_options' => '{"strictBounds": true, "bounds": { "north": 50.8800, "south": 50.7900, "east": -0.1000, "west": -0.2200 }}',
       '#gmap_places_options' => '{"strictBounds": true, "bounds": { "north": ' . $this->getElementProperty($element, 'bounds_north') . 
           ', "south": ' . $this->getElementProperty($element, 'bounds_south') . 
           ', "east": ' . $this->getElementProperty($element, 'bounds_east') . 
@@ -86,7 +86,7 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       // Set the field required setting according to the form element.
       '#required' => ($original_element)['#required'],
       '#map_library' => 'gmap',
-      '#map_type' => $this->getElementProperty($element, 'type'),
+      '#map_type' => $this->getElementProperty($element, 'map_type'),
       '#map_type_selector' => FALSE,
       '#map_types_google' => [
         'roadmap' => 'Roadmap',
@@ -227,7 +227,7 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       'zoom_focus' => 16,
       'zoom_min' => 0,
       'zoom_max' => 22,
-      'type' => 'Roadmap',
+      'map_type' => 'roadmap',
     ] + parent::defineDefaultProperties();
   }
 
@@ -336,11 +336,11 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
     // map type
     $form['map_configuration']['map_type'] = [
       '#type' => 'details',
-      '#title' => $this->t('Type'),
+      '#title' => $this->t('Types'),
       '#weight' => -10,
       '#open' => FALSE,
     ];
-    $form['map_configuration']['map_type']['type'] = [
+    $form['map_configuration']['map_type']['map_type'] = [
       '#type' => 'select',
       '#title' => t('Type'),
       '#options' => [
