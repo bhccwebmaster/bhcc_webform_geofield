@@ -61,7 +61,6 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       '#type' => 'bhcc_geofield_map',
       '#gmap_api_key' => \Drupal::service('geofield_map.google_maps')->getGmapApiKey(),
       '#gmap_places' => 1,
-      // '#gmap_places_options' => '{"strictBounds": true, "bounds": { "north": 50.8800, "south": 50.7900, "east": -0.1000, "west": -0.2200 }}',
       '#gmap_places_options' => '{"strictBounds": true, "bounds": { "north": ' . $this->getElementProperty($element, 'bounds_north') . 
           ', "south": ' . $this->getElementProperty($element, 'bounds_south') . 
           ', "east": ' . $this->getElementProperty($element, 'bounds_east') . 
@@ -116,11 +115,11 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
         'min' => $this->getElementProperty($element, 'zoom_min'),
         'max' => $this->getElementProperty($element, 'zoom_max'),
       ],
-      '#click_to_find_marker' => FALSE,
-      '#click_to_place_marker' => FALSE,
+      '#click_to_find_marker' => $this->getElementProperty($element, 'click_to_find_marker'),
+      '#click_to_place_marker' => $this->getElementProperty($element, 'click_to_place_marker'),
       '#hide_coordinates' => TRUE,
       '#hide_geocode_address' => FALSE,
-      '#click_to_remove_marker' => TRUE,
+      '#click_to_remove_marker' => $this->getElementProperty($element, 'click_to_remove_marker'),
       '#geolocation' => FALSE,
       '#geocode' => [
         '#title' => $this->t('Address look up'),
@@ -228,6 +227,9 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       'zoom_min' => 0,
       'zoom_max' => 22,
       'map_type' => 'roadmap',
+      'click_to_find_marker' => FALSE,
+      'click_to_place_marker' => FALSE,
+      'click_to_remove_marker' => TRUE,
     ] + parent::defineDefaultProperties();
   }
 
@@ -247,23 +249,25 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
     // map dimensions
     $form['map_configuration']['map_dimensions'] = [
       '#type' => 'details',
-      '#title' => $this->t('Dimensions'),
+      '#title' => $this->t('Map Dimensions'),
       '#weight' => -40,
       '#open' => FALSE,
     ];
 
     $form['map_configuration']['map_dimensions']['dimensions_height']  = [
       '#type' => 'textfield',
-      '#title' => $this->t('Map dimension height'),
-      '#description' => $this->t("Map dimension height in pixels"),
-      '#size' => 64,
+      '#title' => $this->t('Map width'),
+      '#size' => 25,
+      '#maxlength' => 25,
+      '#description' => $this->t('The default width of a Google map, as a CSS length or percentage. Examples: <em>50px</em>, <em>5em</em>, <em>2.5in</em>, <em>95%</em>'),
     ];
 
     $form['map_configuration']['map_dimensions']['dimensions_width']  = [
       '#type' => 'textfield',
-      '#title' => $this->t('Map dimension width'),
-      '#description' => $this->t("Map dimension width"),
-      '#size' => 64,
+      '#title' => $this->t('Map height'),
+       '#size' => 25,
+      '#maxlength' => 25,
+      '#description' => $this->t('The default height of a Google map, as a CSS length or percentage. Examples: <em>50px</em>, <em>5em</em>, <em>2.5in</em>, <em>95%</em>'),
     ];
 
     // map bounds
@@ -349,7 +353,30 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
         'hybrid' => 'Hybrid',
         'terrain' => 'Terrain',
       ],
-    ];    
+    ];  
+    
+    // map type
+    $form['map_configuration'][' marker_propperties'] = [
+      '#type' => 'details',
+      '#title' => $this->t('Marker properties'),
+      '#weight' => -10,
+      '#open' => FALSE,
+    ];
+    $form['map_configuration']['marker_propperties']['click_to_find_marker'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Click to Find marker'),
+      '#description' => $this->t('Provides a button to recenter the map on the marker location.'),
+    ];
+    $form['map_configuration']['marker_propperties']['click_to_place_marker']  = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Click to place marker'),
+      '#description' => $this->t('Provides a button to place the marker in the center location.'),
+    ];
+    $form['map_configuration']['marker_propperties']['click_to_remove_marker'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Click to remove marker'),
+      '#description' => $this->t('Provides a button to remove the marker from the map.'),
+    ];  
     return $form;
   }
 
