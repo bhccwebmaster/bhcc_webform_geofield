@@ -313,28 +313,24 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       '#open' => FALSE,
     ];
     $form['map_configuration']['map_zoom']['zoom_start']  = [
-      '#type' => 'textfield',
-      '#title' => $this->t('Map zoom start'),
-      '#description' => $this->t("Map zoom start"),
-      '#size' => 64,
+      '#type' => 'number',
+      '#title' => $this->t('Start Zoom level'),
+      '#description' => $this->t('The initial Zoom level for an empty Geofield.<br>Admitted values usually range from 0 (the whole world) to 20 - 22, depending on the max zoom supported by the specific Map Tile in use.<br>As a reference consider Zoom 5 for a large country, 10 for a city, 15 for a road or a district, etc.'),
     ];
     $form['map_configuration']['map_zoom']['zoom_focus']  = [
-      '#type' => 'textfield',
-      '#title' => $this->t('Map zoom focus'),
-      '#description' => $this->t("Map zoom focus"),
-      '#size' => 64,
+      '#type' => 'number',
+      '#title' => $this->t('Focus Zoom level'),
+      '#description' => $this->t('The Zoom level for an assigned Geofield or for Geocoding operations results.'),
     ];
     $form['map_configuration']['map_zoom']['zoom_min']  = [
-      '#type' => 'textfield',
-      '#title' => $this->t('Map zoom min'),
-      '#description' => $this->t("Map zoom min"),
-      '#size' => 64,
+      '#type' => 'number',
+      '#title' => $this->t('Min Zoom level'),
+      '#description' => $this->t('The Minimum Zoom level for the Map.'),
     ];
     $form['map_configuration']['map_zoom']['zoom_max']  = [
-      '#type' => 'textfield',
-      '#title' => $this->t('Map zoom max'),
-      '#description' => $this->t("Map zoom max"),
-      '#size' => 64,
+      '#type' => 'number',
+      '#title' => $this->t('Max Zoom level'),
+      '#description' => $this->t('The Maximum Zoom level for the Map.'),
     ];
 
     // map type
@@ -346,7 +342,7 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
     ];
     $form['map_configuration']['map_type']['map_type'] = [
       '#type' => 'select',
-      '#title' => t('Type'),
+      '#title' => t('Map rype'),
       '#options' => [
         'roadmap' => 'Roadmap',
         'satellite' => 'Satellite',
