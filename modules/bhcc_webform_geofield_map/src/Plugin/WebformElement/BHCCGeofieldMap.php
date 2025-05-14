@@ -208,10 +208,7 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
     return $lines;
   }
 
-
-
-
-/**
+  /**
    * {@inheritdoc}
    */
   protected function defineDefaultProperties() {
@@ -219,9 +216,9 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       'dimensions_width' => '50%',
       'dimensions_height' => '450px',
       'bounds_north' => '50.8800',
-      'bounds_south' => '50.7900',   
+      'bounds_south' => '50.7900',
       'bounds_east' => '-0.1000',
-      'bounds_west' => '-0.2200',           
+      'bounds_west' => '-0.2200',
       'zoom_start' => 12,
       'zoom_focus' => 16,
       'zoom_min' => 0,
@@ -246,7 +243,7 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       '#weight' => -50,
     ];
 
-    // map dimensions
+    // Map dimensions.
     $form['map_configuration']['map_dimensions'] = [
       '#type' => 'details',
       '#title' => $this->t('Map Dimensions'),
@@ -254,7 +251,7 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       '#open' => FALSE,
     ];
 
-    $form['map_configuration']['map_dimensions']['dimensions_height']  = [
+    $form['map_configuration']['map_dimensions']['dimensions_height'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Map width'),
       '#size' => 25,
@@ -262,78 +259,78 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       '#description' => $this->t('The default width of a Google map, as a CSS length or percentage. Examples: <em>50px</em>, <em>5em</em>, <em>2.5in</em>, <em>95%</em>'),
     ];
 
-    $form['map_configuration']['map_dimensions']['dimensions_width']  = [
+    $form['map_configuration']['map_dimensions']['dimensions_width'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Map height'),
-       '#size' => 25,
+      '#size' => 25,
       '#maxlength' => 25,
       '#description' => $this->t('The default height of a Google map, as a CSS length or percentage. Examples: <em>50px</em>, <em>5em</em>, <em>2.5in</em>, <em>95%</em>'),
     ];
 
-    // map bounds
+    // Map bounds.
     $form['map_configuration']['map_bounds'] = [
       '#type' => 'details',
       '#title' => $this->t('Bounds'),
       '#weight' => -30,
       '#open' => FALSE,
     ];
-    $form['map_configuration']['map_bounds']['bounds_north']  = [
+    $form['map_configuration']['map_bounds']['bounds_north'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Map bounds north'),
       '#description' => $this->t("Map bounds north"),
       '#size' => 64,
     ];
 
-    $form['map_configuration']['map_bounds']['bounds_south']  = [
+    $form['map_configuration']['map_bounds']['bounds_south'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Map bounds south'),
       '#description' => $this->t("Map bounds south"),
       '#size' => 64,
     ];
 
-    $form['map_configuration']['map_bounds']['bounds_east']  = [
+    $form['map_configuration']['map_bounds']['bounds_east'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Map bounds east'),
       '#description' => $this->t("Map bounds east"),
       '#size' => 64,
     ];
 
-    $form['map_configuration']['map_bounds']['bounds_west']  = [
+    $form['map_configuration']['map_bounds']['bounds_west'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Map bounds west'),
       '#description' => $this->t("Map bounds west"),
       '#size' => 64,
     ];
 
-    // map zoom
+    // Map zoom.
     $form['map_configuration']['map_zoom'] = [
       '#type' => 'details',
       '#title' => $this->t('Zoom'),
       '#weight' => -20,
       '#open' => FALSE,
     ];
-    $form['map_configuration']['map_zoom']['zoom_start']  = [
+    $form['map_configuration']['map_zoom']['zoom_start'] = [
       '#type' => 'number',
       '#title' => $this->t('Start Zoom level'),
       '#description' => $this->t('The initial Zoom level for an empty Geofield.<br>Admitted values usually range from 0 (the whole world) to 20 - 22, depending on the max zoom supported by the specific Map Tile in use.<br>As a reference consider Zoom 5 for a large country, 10 for a city, 15 for a road or a district, etc.'),
     ];
-    $form['map_configuration']['map_zoom']['zoom_focus']  = [
+    $form['map_configuration']['map_zoom']['zoom_focus'] = [
       '#type' => 'number',
       '#title' => $this->t('Focus Zoom level'),
       '#description' => $this->t('The Zoom level for an assigned Geofield or for Geocoding operations results.'),
     ];
-    $form['map_configuration']['map_zoom']['zoom_min']  = [
+    $form['map_configuration']['map_zoom']['zoom_min'] = [
       '#type' => 'number',
       '#title' => $this->t('Min Zoom level'),
       '#description' => $this->t('The Minimum Zoom level for the Map.'),
     ];
-    $form['map_configuration']['map_zoom']['zoom_max']  = [
+    $form['map_configuration']['map_zoom']['zoom_max'] = [
       '#type' => 'number',
       '#title' => $this->t('Max Zoom level'),
       '#description' => $this->t('The Maximum Zoom level for the Map.'),
     ];
 
-    // map type
+    // Map type.
     $form['map_configuration']['map_type'] = [
       '#type' => 'details',
       '#title' => $this->t('Types'),
@@ -342,16 +339,16 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
     ];
     $form['map_configuration']['map_type']['map_type'] = [
       '#type' => 'select',
-      '#title' => t('Map rype'),
+      '#title' => $this->t('Map rype'),
       '#options' => [
         'roadmap' => 'Roadmap',
         'satellite' => 'Satellite',
         'hybrid' => 'Hybrid',
         'terrain' => 'Terrain',
       ],
-    ];  
-    
-    // map type
+    ];
+
+    // Map type.
     $form['map_configuration'][' marker_propperties'] = [
       '#type' => 'details',
       '#title' => $this->t('Marker properties'),
@@ -372,7 +369,7 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       '#type' => 'checkbox',
       '#title' => $this->t('Click to remove marker'),
       '#description' => $this->t('Provides a button to remove the marker from the map.'),
-    ];  
+    ];
     return $form;
   }
 
