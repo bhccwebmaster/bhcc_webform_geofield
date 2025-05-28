@@ -213,7 +213,7 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
    */
   protected function defineDefaultProperties() {
     return [
-      'dimensions_width' => '50%',
+      'dimensions_width' => '100%',
       'dimensions_height' => '450px',
       'bounds_north' => '50.8800',
       'bounds_south' => '50.7900',
