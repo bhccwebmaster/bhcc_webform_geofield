@@ -251,7 +251,7 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       '#open' => FALSE,
     ];
 
-    $form['map_configuration']['map_dimensions']['dimensions_height'] = [
+    $form['map_configuration']['map_dimensions']['dimensions_width'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Map width'),
       '#size' => 25,
@@ -259,7 +259,7 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       '#description' => $this->t('The default width of a Google map, as a CSS length or percentage. Examples: <em>50px</em>, <em>5em</em>, <em>2.5in</em>, <em>95%</em>'),
     ];
 
-    $form['map_configuration']['map_dimensions']['dimensions_width'] = [
+    $form['map_configuration']['map_dimensions']['dimensions_height'] = [
       '#type' => 'textfield',
       '#title' => $this->t('Map height'),
       '#size' => 25,
