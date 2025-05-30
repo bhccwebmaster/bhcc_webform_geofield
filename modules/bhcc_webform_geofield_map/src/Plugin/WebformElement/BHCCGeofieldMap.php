@@ -65,6 +65,7 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
           ', "south": ' . $this->getElementProperty($element, 'bounds_south') . 
           ', "east": ' . $this->getElementProperty($element, 'bounds_east') . 
           ', "west": ' . $this->getElementProperty($element, 'bounds_west') . ' }}',
+      // '#gmap_places_options' => '{"strictBounds": true, "bounds": { "north": 33.685, "south": 33.671, "east": -116.234, "west": -116.251 }}',
       '#gmap_geocoder' => 0,
       '#gmap_geocoder_settings' => [
         'providers' => [
@@ -219,6 +220,10 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       'bounds_south' => '50.7900',
       'bounds_east' => '-0.1000',
       'bounds_west' => '-0.2200',
+      // 'bounds_north' => '33.685',
+      // 'bounds_south' => '33.671',
+      // 'bounds_east' => '-116.234',
+      // 'bounds_west' => '-116.251',
       'zoom_start' => 12,
       'zoom_focus' => 16,
       'zoom_min' => 0,
@@ -234,7 +239,10 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
    * {@inheritdoc}
    */
   public function form(array $form, FormStateInterface $form_state) {
+
     $form = parent::form($form, $form_state);
+    $zoom_max = $this->getDefaultProperty('zoom_max');
+    $zoom_min = $this->getDefaultProperty('zoom_min');
 
     // Map settings.
     $form['map_configuration'] = [
@@ -311,32 +319,29 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
     ];
     $form['map_configuration']['map_zoom']['zoom_start'] = [
       '#type' => 'number',
-      '#min' => 0,
-      '#max' => 22,
+      '#max' => $zoom_max,
+      '#min' => $zoom_min,
       '#title' => $this->t('Start Zoom level'),
       '#description' => $this->t('The initial Zoom level for an empty Geofield.<br>Admitted values usually range from 0 (the whole world) to 20 - 22, depending on the max zoom supported by the specific Map Tile in use.<br>As a reference consider Zoom 5 for a large country, 10 for a city, 15 for a road or a district, etc.'),
     ];
     $form['map_configuration']['map_zoom']['zoom_focus'] = [
       '#type' => 'number',
-      // @todo use constant
-      // '#min' => $form['map_configuration']['map_zoom']['zoom_start']['min'],
-      // '#max' => $form['map_configuration']['map_zoom']['zoom_start']['max'],
-      '#min' => 0,
-      '#max' => 22,
+      '#max' => $zoom_max,
+      '#min' => $zoom_min,
       '#title' => $this->t('Focus Zoom level'),
       '#description' => $this->t('The Zoom level for an assigned Geofield or for Geocoding operations results.'),
     ];
     $form['map_configuration']['map_zoom']['zoom_min'] = [
       '#type' => 'number',
-      '#min' => 0,
-      '#max' => 22,
+      '#max' => $zoom_max,
+      '#min' => $zoom_min,
       '#title' => $this->t('Min Zoom level'),
       '#description' => $this->t('The Minimum Zoom level for the Map.'),
     ];
     $form['map_configuration']['map_zoom']['zoom_max'] = [
       '#type' => 'number',
-      '#min' => 0,
-      '#max' => 22,
+      '#max' => $zoom_max,
+      '#min' => $zoom_min,
       '#title' => $this->t('Max Zoom level'),
       '#description' => $this->t('The Maximum Zoom level for the Map.'),
     ];
