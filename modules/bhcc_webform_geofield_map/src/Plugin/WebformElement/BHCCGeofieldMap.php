@@ -84,7 +84,7 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       //   'lat' => 50.827778,
       // ],
       // Set the field required setting according to the form element.
-      '#required' => ($original_element)['#required'],
+      '#required' => ($original_element)['#required'] ?? FALSE ,
       '#map_library' => 'gmap',
       '#map_type' => $this->getElementProperty($element, 'map_type'),
       '#map_type_selector' => FALSE,
