@@ -4,8 +4,8 @@ namespace Drupal\bhcc_webform_geofield_map\Plugin\WebformElement;
 
 use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Security\TrustedCallbackInterface;
-use Drupal\webform\WebformSubmissionInterface;
 use Drupal\webform\Plugin\WebformElement\WebformCompositeBase;
+use Drupal\webform\WebformSubmissionInterface;
 
 /**
  * Provides a 'Geofield map' element.
