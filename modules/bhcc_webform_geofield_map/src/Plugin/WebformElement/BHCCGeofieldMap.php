@@ -248,14 +248,14 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
     $form['map_configuration'] = [
       '#type' => 'fieldset',
       '#title' => $this->t('Map configuration'),
-      '#weight' => -50,
+      // '#weight' => -50,
     ];
 
     // Map dimensions.
     $form['map_configuration']['map_dimensions'] = [
       '#type' => 'details',
       '#title' => $this->t('Map Dimensions'),
-      '#weight' => -40,
+      // '#weight' => -40,
       '#open' => FALSE,
     ];
 
@@ -279,7 +279,7 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
     $form['map_configuration']['map_bounds'] = [
       '#type' => 'details',
       '#title' => $this->t('Bounds'),
-      '#weight' => -30,
+      // '#weight' => -30,
       '#open' => FALSE,
     ];
     $form['map_configuration']['map_bounds']['bounds_north'] = [
@@ -314,7 +314,7 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
     $form['map_configuration']['map_zoom'] = [
       '#type' => 'details',
       '#title' => $this->t('Zoom'),
-      '#weight' => -20,
+      // '#weight' => -20,
       '#open' => FALSE,
     ];
     $form['map_configuration']['map_zoom']['zoom_start'] = [
@@ -350,7 +350,7 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
     $form['map_configuration']['map_type'] = [
       '#type' => 'details',
       '#title' => $this->t('Types'),
-      '#weight' => -10,
+      // '#weight' => -10,
       '#open' => FALSE,
     ];
     $form['map_configuration']['map_type']['map_type'] = [
@@ -364,24 +364,25 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       ],
     ];
 
-    // Map type.
-    $form['map_configuration'][' marker_propperties'] = [
+    // Map markers.
+
+    $form['map_configuration']['map_markers'] = [
       '#type' => 'details',
-      '#title' => $this->t('Marker properties'),
-      '#weight' => -10,
+      '#title' => $this->t('Map markers'),
+      // '#weight' => -10,
       '#open' => FALSE,
     ];
-    $form['map_configuration']['marker_propperties']['click_to_find_marker'] = [
+    $form['map_configuration']['map_markers']['click_to_find_marker'] = [
       '#type' => 'checkbox',
       '#title' => $this->t('Click to Find marker'),
       '#description' => $this->t('Provides a button to recenter the map on the marker location.'),
     ];
-    $form['map_configuration']['marker_propperties']['click_to_place_marker']  = [
+    $form['map_configuration']['map_markers']['click_to_place_marker']  = [
       '#type' => 'checkbox',
       '#title' => $this->t('Click to place marker'),
       '#description' => $this->t('Provides a button to place the marker in the center location.'),
     ];
-    $form['map_configuration']['marker_propperties']['click_to_remove_marker'] = [
+    $form['map_configuration']['map_markers']['click_to_remove_marker'] = [
       '#type' => 'checkbox',
       '#title' => $this->t('Click to remove marker'),
       '#description' => $this->t('Provides a button to remove the marker from the map.'),
