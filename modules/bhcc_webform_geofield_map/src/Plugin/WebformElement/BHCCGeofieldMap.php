@@ -20,6 +20,12 @@ use Drupal\webform\WebformSubmissionInterface;
  */
 class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInterface {
 
+  const map_type_options = [
+    'roadmap' => 'Roadmap',
+    'satellite' => 'Satellite',
+    'hybrid' => 'Hybrid',
+    'terrain' => 'Terrain',
+  ];
   /**
    * {@inheritdoc}
    */
@@ -87,13 +93,8 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       '#required' => ($original_element)['#required'] ?? FALSE ,
       '#map_library' => 'gmap',
       '#map_type' => $this->getElementProperty($element, 'map_type'),
-      '#map_type_selector' => TRUE,
-      '#map_types_google' => [
-        'roadmap' => 'Roadmap',
-        'satellite' => 'Satellite',
-        'hybrid' => 'Hybrid',
-        'terrain' => 'Terrain',
-      ],
+      '#map_type_selector' => $this->getElementProperty($element, 'allow_user_map_type_selection'),
+      '#map_types_google' => self::map_type_options,
       '#map_types_leaflet' => [
         'Open Street Map Mapnik' => [
           'label' => 'OpenStreetMap Mapnik',
@@ -220,10 +221,6 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       'bounds_south' => '50.7900',
       'bounds_east' => '-0.1000',
       'bounds_west' => '-0.2200',
-      // 'bounds_north' => '33.685',
-      // 'bounds_south' => '33.671',
-      // 'bounds_east' => '-116.234',
-      // 'bounds_west' => '-116.251',
       'zoom_start' => 12,
       'zoom_focus' => 16,
       'zoom_min' => 0,
@@ -231,8 +228,10 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       'map_type' => 'roadmap',
       'click_to_find_marker' => FALSE,
       'click_to_place_marker' => FALSE,
-      'click_to_remove_marker' => TRUE,
-    ] + parent::defineDefaultProperties();
+      'click_to_remove_marker' => TRUE, 
+      'allow_user_map_type_selection' => TRUE,
+      'map_type_options' => self::map_type_options,
+      ] + parent::defineDefaultProperties();
   }
 
   /**
@@ -255,7 +254,6 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
     $form['map_configuration']['map_dimensions'] = [
       '#type' => 'details',
       '#title' => $this->t('Map Dimensions'),
-      // '#weight' => -40,
       '#open' => FALSE,
     ];
 
@@ -279,7 +277,6 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
     $form['map_configuration']['map_bounds'] = [
       '#type' => 'details',
       '#title' => $this->t('Bounds'),
-      // '#weight' => -30,
       '#open' => FALSE,
     ];
     $form['map_configuration']['map_bounds']['bounds_north'] = [
@@ -314,7 +311,6 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
     $form['map_configuration']['map_zoom'] = [
       '#type' => 'details',
       '#title' => $this->t('Zoom'),
-      // '#weight' => -20,
       '#open' => FALSE,
     ];
     $form['map_configuration']['map_zoom']['zoom_start'] = [
@@ -349,23 +345,24 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
     // Map type.
     $form['map_configuration']['map_type'] = [
       '#type' => 'details',
-      '#title' => $this->t('Types'),
-      // '#weight' => -10,
+      '#title' => $this->t('Map type settings'),
       '#open' => FALSE,
+    ];
+
+    $form['map_configuration']['map_type']['allow_user_map_type_selection'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Allow the user to select the map type'),
+      '#description' => $this->t('a feature or control that allows users to switch between different map display types, such as satellite, terrain, or road maps'),
     ];
     $form['map_configuration']['map_type']['map_type'] = [
       '#type' => 'select',
-      '#title' => $this->t('Map type'),
-      '#options' => [
-        'roadmap' => $this->t('Roadmap'),
-        'satellite' => $this->t('Satellite'),
-        'hybrid' => $this->t('Hybrid'),
-        'terrain' => $this->t('Terrain'),
-      ],
+      '#title' => $this->t('Display the map as'),
+      '#options' => $zoom_max = $this->getDefaultProperty('map_type_options'),
+      '#default_value' => $this->getDefaultProperty('map_type'),
+      '#description' => $this->t('The default map type to display.'),
     ];
 
     // Map markers.
-
     $form['map_configuration']['map_markers'] = [
       '#type' => 'details',
       '#title' => $this->t('Map markers'),
