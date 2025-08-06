@@ -355,7 +355,7 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
     ];
     $form['map_configuration']['map_type']['map_type'] = [
       '#type' => 'select',
-      '#title' => $this->t('Map rype'),
+      '#title' => $this->t('Map type'),
       '#options' => [
         'roadmap' => $this->t('Roadmap'),
         'satellite' => $this->t('Satellite'),
