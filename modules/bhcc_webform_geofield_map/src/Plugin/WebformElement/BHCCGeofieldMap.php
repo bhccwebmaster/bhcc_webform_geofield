@@ -20,12 +20,13 @@ use Drupal\webform\WebformSubmissionInterface;
  */
 class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInterface {
 
-  const map_type_options = [
+  const MAP_TYPE_OPTIONS = [
     'roadmap' => 'Roadmap',
     'satellite' => 'Satellite',
     'hybrid' => 'Hybrid',
     'terrain' => 'Terrain',
   ];
+
   /**
    * {@inheritdoc}
    */
@@ -94,7 +95,7 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       '#map_library' => 'gmap',
       '#map_type' => $this->getElementProperty($element, 'map_type'),
       '#map_type_selector' => $this->getElementProperty($element, 'allow_user_map_type_selection'),
-      '#map_types_google' => self::map_type_options,
+      '#map_types_google' => self::MAP_TYPE_OPTIONS,
       '#map_types_leaflet' => [
         'Open Street Map Mapnik' => [
           'label' => 'OpenStreetMap Mapnik',
@@ -228,10 +229,10 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       'map_type' => 'roadmap',
       'click_to_find_marker' => FALSE,
       'click_to_place_marker' => FALSE,
-      'click_to_remove_marker' => TRUE, 
+      'click_to_remove_marker' => TRUE,
       'allow_user_map_type_selection' => TRUE,
-      'map_type_options' => self::map_type_options,
-      ] + parent::defineDefaultProperties();
+      'map_type_options' => self::MAP_TYPE_OPTIONS,
+    ] + parent::defineDefaultProperties();
   }
 
   /**
