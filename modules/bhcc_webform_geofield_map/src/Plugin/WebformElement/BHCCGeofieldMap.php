@@ -87,7 +87,7 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       '#required' => ($original_element)['#required'] ?? FALSE ,
       '#map_library' => 'gmap',
       '#map_type' => $this->getElementProperty($element, 'map_type'),
-      '#map_type_selector' => FALSE,
+      '#map_type_selector' => TRUE,
       '#map_types_google' => [
         'roadmap' => 'Roadmap',
         'satellite' => 'Satellite',
