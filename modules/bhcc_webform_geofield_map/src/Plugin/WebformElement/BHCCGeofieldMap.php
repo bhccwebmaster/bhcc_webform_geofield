@@ -123,6 +123,7 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       '#hide_coordinates' => TRUE,
       '#hide_geocode_address' => FALSE,
       '#click_to_remove_marker' => $this->getElementProperty($element, 'click_to_remove_marker'),
+      '#instruction_text' => $this->getElementProperty($element, 'instruction_text'),
       '#geolocation' => FALSE,
       '#geocode' => [
         '#title' => $this->t('Address look up'),
@@ -232,6 +233,8 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       'click_to_remove_marker' => TRUE,
       'allow_user_map_type_selection' => TRUE,
       'map_type_options' => self::MAP_TYPE_OPTIONS,
+      'instruction_text' => '<p><strong>To drop a pin on the map, you can:</strong></p><ul><li>search for the address in the address look up or<li>click or tap on the map</li></ul><p><strong>To change the position of the pin, drag it to the point that you want on the map</strong></p>',
+
     ] + parent::defineDefaultProperties();
   }
 
@@ -243,12 +246,12 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
     $form = parent::form($form, $form_state);
     $zoom_max = $this->getDefaultProperty('zoom_max');
     $zoom_min = $this->getDefaultProperty('zoom_min');
+    $instruction_text = $this->getDefaultProperty('instruction_text');
 
     // Map settings.
     $form['map_configuration'] = [
       '#type' => 'fieldset',
       '#title' => $this->t('Map configuration'),
-      // '#weight' => -50,
     ];
 
     // Map dimensions.
@@ -367,7 +370,6 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
     $form['map_configuration']['map_markers'] = [
       '#type' => 'details',
       '#title' => $this->t('Map markers'),
-      // '#weight' => -10,
       '#open' => FALSE,
     ];
     $form['map_configuration']['map_markers']['click_to_find_marker'] = [
@@ -385,6 +387,21 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       '#title' => $this->t('Click to remove marker'),
       '#description' => $this->t('Provides a button to remove the marker from the map.'),
     ];
+
+    // Map type.
+    $form['map_configuration']['instructions'] = [
+      '#type' => 'details',
+      '#title' => $this->t('Map instructions'),
+      '#open' => FALSE,
+    ];
+
+    $form['map_configuration']['instructions']['instruction_text'] = [
+      '#type' => 'webform_html_editor',
+      '#title' => $this->t('Instructions text'),
+      '#description' => $this->t('Provides instructions for the user on how to use the map element.'),
+      '#default_value' => $instruction_text,
+    ];
+
     return $form;
   }
 

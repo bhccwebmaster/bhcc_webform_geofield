@@ -63,4 +63,23 @@ class BHCCGeofieldMap extends GeofieldMap {
     }
   }
 
+  /**
+   * {@inheritdoc}
+   */
+  public static function latLonProcess(array &$element, FormStateInterface $form_state, array &$complete_form) {
+
+    // Call parent method to process the lat/lon elements.
+    parent::latLonProcess($element, $form_state, $complete_form);
+
+    // Add a markup instructions element to the map element.
+    $element['instructions'] = [
+      '#type' => 'webform_html_editor_markup',
+      '#markup' => $element['#instruction_text'] ?? '',
+      '#prefix' => '<div class="bhcc-geofield-map-instructions">',
+      '#suffix' => '</div>',
+      '#weight' => -50,
+    ];
+    return $element;
+  }
+
 }
