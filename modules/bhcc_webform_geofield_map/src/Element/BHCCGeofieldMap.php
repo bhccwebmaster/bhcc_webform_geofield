@@ -75,7 +75,7 @@ class BHCCGeofieldMap extends GeofieldMap {
     $element['instructions'] = [
       '#type' => 'webform_html_editor_markup',
       '#markup' => $element['#instruction_text'] ?? '',
-      '#prefix' => '<div class="bhcc-geofield-map-instructions">',
+      '#prefix' => '<div class="bhcc-geofield-map-instructions rich-text text:0 m:text:1 l:text:3 line:8 m:line:7 l:line:5 text-wrap:pretty blue-links">',
       '#suffix' => '</div>',
       '#weight' => -50,
     ];
