@@ -233,7 +233,7 @@ class BHCCGeofieldMap extends WebformCompositeBase implements TrustedCallbackInt
       'click_to_remove_marker' => TRUE,
       'allow_user_map_type_selection' => TRUE,
       'map_type_options' => self::MAP_TYPE_OPTIONS,
-      'instruction_text' => '<p><strong>To drop a pin on the map, you can:</strong></p><ul><li>search for the address in the address look up or<li>click or tap on the map</li></ul><p><strong>To change the position of the pin, drag it to the point that you want on the map</strong></p>',
+      'instruction_text' => '<p><strong>To drop a pin on the map, you can:</strong></p><ul><li>search for the address in the address look up, or<li>click or tap on the map</li></ul><p><strong>To change the position of the pin, drag it to the point that you want on the map</strong></p>',
 
     ] + parent::defineDefaultProperties();
   }
