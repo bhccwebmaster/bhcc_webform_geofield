@@ -77,7 +77,7 @@
         if (typeof states !== 'undefined' && typeof states.visible !== 'undefined') {
           var visible = states.visible;
           for (var element in visible) {
-            $(element).change(function() {
+            $(element).on('change', function() {
               if (geofield_map_element.is(':visible')) {
                 resetMap(geofield_map_element);
                 clearSearch(geofield_map_element);
